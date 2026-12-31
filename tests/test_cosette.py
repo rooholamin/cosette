@@ -141,7 +141,7 @@ class Page(Base):
 
     def test_choosing(self):
         old = k.ROOT
-        for bad in (k.HOME, os.path.dirname(k.HOME), os.path.abspath(os.sep), os.environ.get('SystemRoot', '/usr/bin'), old + '-nope'):
+        for bad in (k.HOME, os.path.dirname(k.HOME), os.environ.get('SystemDrive', '') + os.sep, os.environ.get('SystemRoot', '/usr/bin'), old + '-nope'):
             self.assertEqual(self.ask('/api/choose', {'p': bad})[0], 400, bad)
         self.assertEqual(k.ROOT, old)
         new = os.path.join(os.path.dirname(old), 'Other'); os.makedirs(new)
