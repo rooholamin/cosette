@@ -44,8 +44,10 @@ jobs:
           PYTHONUNBUFFERED=1 "dist/${{ matrix.name }}" --no-browser mess > out.txt 2>&1 &
           for i in $(seq 30); do grep -q 'key=' out.txt && break; sleep 1; done
           url=$(grep -o 'http://[^ ]*key=[A-Za-z0-9_-]*' out.txt)
-          curl -sfL -c jar -b jar "$url" | grep -q '<title>Cosette</title>'
-          curl -sf -b jar "${url%%\?*}api/data" | grep -q 'a.txt'
+          curl -sfL -c jar -b jar -o page.html "$url"
+          grep -q '<title>Cosette</title>' page.html
+          curl -sf -b jar -o data.json "${url%%\?*}api/data"
+          grep -q 'a.txt' data.json
           kill $! || true
       - uses: actions/upload-artifact@v7
         with: { name: '${{ matrix.name }}', path: 'dist/${{ matrix.name }}' }
